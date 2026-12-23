@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e6fa">
+  <title>Kamila's Magical Birthday World 🎀</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="music-control" id="musicControl">
+    ♫ Music: OFF
+  </div>
+
+  <main>
+
+    <!-- 1. MAGICAL WELCOME -->
+    <section class="screen active" id="welcome">
+
+      <div class="magic-icon">✨</div>
+
+      <p class="small-heading">
+        A SPECIAL PLACE FOR SOMEONE SPECIAL
+      </p>
+
+      <h1>Hey, Kamila! 🌸</h1>
+
+      <p class="description">
+        Welcome to your own little magical world.
+        Someone has prepared something special for you!
+      </p>
+
+      <div class="big-gift">🎁</div>
+
+      <button class="main-btn" onclick="startMagic()">
+        Enter My Magical World ✨
+      </button>
+
+    </section>
+
+
+    <!-- 2. UNLOCK YOUR SURPRISES -->
+    <section class="screen" id="gifts">
+
+      <p class="small-heading">YOUR FIRST MISSION</p>
+
+      <h1>Unlock Your Surprises 🎀</h1>
+
+      <p class="description">
+        Three mysterious gifts are waiting for you.
+        Open all three to unlock your next adventure!
+      </p>
+
+      <div class="gift-grid">
+
+        <div class="gift-card" onclick="openGift(0)">
+          <div class="gift-icon" id="gift0">🎁</div>
+          <p>Gift One</p>
+          <span id="giftStatus0">Locked 🔒</span>
+        </div>
+
+        <div class="gift-card" onclick="openGift(1)">
+          <div class="gift-icon" id="gift1">🎁</div>
+          <p>Gift Two</p>
+          <span id="giftStatus1">Locked 🔒</span>
+        </div>
+
+        <div class="gift-card" onclick="openGift(2)">
+          <div class="gift-icon" id="gift2">🎁</div>
+          <p>Gift Three</p>
+          <span id="giftStatus2">Locked 🔒</span>
+        </div>
+
+      </div>
+
+      <div id="giftChallenge" class="challenge-box hidden">
+
+        <h2 id="challengeTitle"></h2>
+
+        <p id="challengeQuestion"></p>
+
+        <div id="challengeOptions" class="challenge-options"></div>
+
+        <p id="giftMessage" class="message"></p>
+
+      </div>
+
+      <button class="main-btn hidden" id="giftNext" onclick="goTo('gate')">
+        All Gifts Unlocked! Continue ❤️
+      </button>
+
+    </section>
+
+
+    <!-- 3. VIP BIRTHDAY GATE -->
+    <section class="screen" id="gate">
+
+      <div class="big-gift">🚧</div>
+
+      <p class="small-heading">WAIT A MINUTE!</p>
+
+      <h1>STOP! 😂</h1>
+
+      <h2>
+        Who gave you permission to enter this VIP birthday zone?
+      </h2>
+
+      <p class="description">
+        This area is strictly reserved for one very special birthday girl.
+      </p>
+
+      <button class="main-btn" onclick="goTo('innocence')">
+        I'm the Birthday Girl, Obviously! 😎
+      </button>
+
+    </section>
+
+
+    <!-- 4. INNOCENCE TEST -->
+    <section class="screen" id="innocence">
+
+      <div class="big-gift">😇</div>
+
+      <p class="small-heading">IMPORTANT PERSONALITY TEST</p>
+
+      <h1>The Innocence Test</h1>
+
+      <h2>
+        Do you think you're the most innocent girl in the world?
+      </h2>
+
+      <div class="answer-buttons">
+
+        <button class="main-btn" onclick="innocenceAnswer(0)">
+          Yes! 😇
+        </button>
+
+        <button class="main-btn secondary" onclick="innocenceAnswer(1)">
+          Obviously Yes! 🙄
+        </button>
+
+      </div>
+
+      <p id="innocenceMessage" class="message"></p>
+
+      <button class="main-btn hidden" id="innocenceNext" onclick="goTo('memories')">
+        Okay, Next! 😂
+      </button>
+
+    </section>
+
+
+    <!-- 5. OLD MEMORIES -->
+    <section class="screen" id="memories">
+
+      <div class="big-gift">💗</div>
+
+      <p class="small-heading">A LITTLE THROWBACK</p>
+
+      <h1>Old Memories</h1>
+
+      <h2>
+        Remember those days when we used to talk about absolutely everything?
+      </h2>
+
+      <div class="memory-box">
+
+        <p>
+          Those random conversations, silly jokes, endless discussions
+          and moments when even the smallest things became memorable.
+        </p>
+
+        <p>
+          Sometimes we laughed at things that probably weren't even funny.
+          Sometimes a simple conversation could make an entire day better.
+        </p>
+
+        <p>
+          Life changes, routines change, and sometimes conversations
+          become less frequent...
+        </p>
+
+        <p>
+          But that doesn't mean the memories become less special. ❤️
+        </p>
+
+      </div>
+
+      <button class="main-btn" onclick="goTo('roast')">
+        Let's Get Back to the Fun! 😂
+      </button>
+
+    </section>
+
+
+    <!-- 6. ROASTING ZONE -->
+    <section class="screen" id="roast">
+
+      <div class="big-gift">🔥</div>
+
+      <p class="small-heading">FRIENDLY WARNING</p>
+
+      <h1>The Roasting Zone 😂</h1>
+
+      <h2>
+        Some facts about Kamila that nobody can deny!
+      </h2>
+
+      <div class="roast-box">
+
+        <p id="roastText">
+          Preparing some dangerous facts...
+        </p>
+
+      </div>
+
+      <button class="main-btn" onclick="nextRoast()">
+        Roast Me Again! 🤣
+      </button>
+
+      <button class="main-btn secondary" onclick="goTo('cake')">
+        Okay, Enough! Next 🎂
+      </button>
+
+    </section>
+
+
+    <!-- 7. BIRTHDAY CAKE -->
+    <section class="screen" id="cake">
+
+      <p class="small-heading">THE BIG MOMENT</p>
+
+      <h1>Happy Birthday, Kamila! 🎂</h1>
+
+      <p class="description">
+        Make a wish and blow out your candles!
+      </p>
+
+      <div class="cake-area">
+
+        <div class="candles">
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+        </div>
+
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+
+      </div>
+
+      <button class="main-btn" id="blowButton" onclick="blowCandles()">
+        Blow the Candles! 🌬️
+      </button>
+
+      <p id="cakeMessage" class="message"></p>
+
+      <button class="main-btn hidden" id="cakeNext" onclick="goTo('letter')">
+        Read Your Special Letter 💌
+      </button>
+
+    </section>
+
+
+    <!-- 8. FRIENDSHIP LETTER -->
+    <section class="screen" id="letter">
+
+      <div class="big-gift">💌</div>
+
+      <p class="small-heading">A MESSAGE FROM THE HEART</p>
+
+      <h1>A Little Letter for You</h1>
+
+      <div class="envelope" id="envelope" onclick="openLetter()">
+
+        <div class="envelope-inner">💗</div>
+
+        <div class="envelope-text">
+          Tap to Open Your Letter
+        </div>
+
+        <div class="envelope-flap"></div>
+
+      </div>
+
+
+      <article class="letter-content hidden" id="letterContent">
+
+        <h2>Dear Kamila, ❤️</h2>
+
+        <p>
+          First of all, a very, very HAPPY BIRTHDAY to you!
+          🎂🥳 May your special day be filled with laughter,
+          happiness, beautiful surprises and, obviously, lots of cake!
+        </p>
+
+        <p>
+          Well, I was thinking about what to write for your birthday.
+          Should I write something sweet? Something emotional?
+          Or should I remind you that you're still the same drama queen
+          who deserves a lifetime subscription to the award of
+          "Most Innocent Girl Alive"? 😂
+        </p>
+
+        <p>
+          Remember the good old days? Those random conversations,
+          endless discussions, silly jokes and moments when we could
+          literally talk about anything and everything.
+          Sometimes the smallest memories become the biggest treasures.
+        </p>
+
+        <p>
+          And how can I forget your legendary names?
+          Heroine G, Shizuka, Kami...
+          Haha! You had a whole collection of identities!
+          But now, simply Kamila.
+          Although I doubt the drama disappeared with the nicknames! 🤣
+        </p>
+
+        <p>
+          Jokes apart, I know things aren't exactly the same as they
+          once were. Life gets busy, circumstances change and sometimes
+          even the closest conversations become occasional.
+          But I don't believe that every meaningful friendship has to
+          be measured by how often two people talk.
+        </p>
+
+        <p>
+          Some people become a beautiful part of your memories,
+          and no matter how much time passes, their importance
+          doesn't simply disappear.
+          For me, you're one of those people.
+        </p>
+
+        <p>
+          On your special day, I genuinely pray that Allah fills your
+          life with endless happiness, grants you success in everything
+          that's good for you, protects you from every difficulty and
+          blesses you with peace that stays in your heart.
+        </p>
+
+        <p>
+          May all those dreams you quietly carry become beautiful
+          realities. May you always have reasons to smile, people
+          who genuinely care for you and countless moments worth
+          remembering.
+        </p>
+
+        <p>
+          Never underestimate your worth, never stop believing in
+          yourself and never let difficult days make you forget
+          how beautiful life can be.
+        </p>
+
+        <p>
+          And one little reminder: You don't have to be perfect
+          to be special. You just have to be yourself.
+          Although, a little less drama wouldn't hurt! 😂
+        </p>
+
+        <h2>Happy Birthday Once Again, Kamila! 🎂❤️</h2>
+
+        <p>
+          Thank you for being a part of my story.
+          Some chapters may change, some conversations may become
+          memories, but the good moments will always remain special.
+        </p>
+
+        <p>
+          Keep smiling, keep growing and keep shining.
+          I wish you a beautiful year ahead, filled with everything
+          your heart deserves.
+        </p>
+
+        <h2>With lots of duas and best wishes,</h2>
+
+        <p class="signature">
+          Your friend, Saim ❤️
+        </p>
+
+      </article>
+
+      <button class="main-btn hidden" id="letterNext" onclick="goTo('final')">
+        One Last Surprise 🌙
+      </button>
+
+    </section>
+
+
+    <!-- 9. FINAL SURPRISE -->
+    <section class="screen" id="final">
+
+      <div class="big-gift">🌙</div>
+
+      <p class="small-heading">ONE LAST THING</p>
+
+      <h1>Some Friendships Are Forever ❤️</h1>
+
+      <div class="final-box">
+
+        <p>
+          Some friendships don't need daily conversations
+          to remain special.
+        </p>
+
+        <h2>
+          Once my Heroine G,<br>
+          once my Shizuka,<br>
+          once my Kami...
+        </h2>
+
+        <h1>And always, Kamila. 💗</h1>
+
+        <p>
+          You will always be someone whose presence
+          has a special place in my memories.
+        </p>
+
+        <h2>Happy Birthday! 🎂</h2>
+
+      </div>
+
+      <p class="description">
+        Made with friendship, memories and a little madness.
+      </p>
+
+      <button class="main-btn" onclick="celebrateAgain()">
+        Celebrate Again! 🎉
+      </button>
+
+    </section>
+
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
